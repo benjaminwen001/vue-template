@@ -1,0 +1,85 @@
+@import "./reset.scss";
+@import "./variables";
+@import "./_themes.scss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: $line-height-normal;
+  font-weight: $font-weight-normal;
+  color: var(--color-text-default);
+  background-color: var(--color-bg-default);
+  @include transition(
+    background-color,
+    $transition-speed-normal,
+    $transition-timing-ease-in-out
+  );
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: $space-lg;
+}
+
+a {
+  color: var(--color-primary-light);
+  text-decoration: none;
+  @include transition;
+
+  &:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: $line-height-tight;
+  margin-bottom: $space-md;
+}
+
+h1 {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+}
+
+h2 {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+}
+
+h3 {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+p {
+  margin-bottom: $space-md;
+}

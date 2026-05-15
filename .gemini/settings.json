@@ -1,0 +1,14 @@
+{
+  "skills": {
+    "disabled": []
+  },
+  "mcpServers": {
+    "n8n-mcp": {
+      "url": "https://consent-offered-bodies-describe.trycloudflare.com/mcp-server/http",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlMjliYTI5MS0xM2ZmLTQ0YjMtODdiMC1jNmRhNTBkN2MxZjIiLCJpc3MiOiJuOG4iLCJhdWQiOiJtY3Atc2VydmVyLWFwaSIsImp0aSI6IjY0NWJiYzE3LTI4MjQtNDNkOS05NGU5LTk0ODA1MjQyODUwMSIsImlhdCI6MTc3NTc5MDcwMn0.7dTwuQhLrIgQHAuyXriIlAOl2HfnOLrM2btO1ePrN88"
+      }
+    }
+  }
+}

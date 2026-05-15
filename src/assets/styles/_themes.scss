@@ -1,0 +1,113 @@
+// ============================================
+// THEME COLOR VARIABLES
+// ============================================
+// Light and Dark theme color mappings
+// Dynamically switches based on prefers-color-scheme media query
+
+// Color palette - available to both themes
+$color-base-primary: #213547;
+$color-base-primary-light: #646cff;
+$color-base-primary-hover: #1a2934;
+
+$color-base-secondary: #888888;
+$color-base-secondary-light: #b3b3b3;
+$color-base-secondary-hover: #707070;
+
+$color-base-success: #22c55e;
+$color-base-success-light: #4ade80;
+$color-base-success-hover: #16a34a;
+
+$color-base-warning: #f59e0b;
+$color-base-warning-light: #fbbf24;
+$color-base-warning-hover: #d97706;
+
+$color-base-danger: #ef4444;
+$color-base-danger-light: #f87171;
+$color-base-danger-hover: #dc2626;
+
+$color-base-error: #dc2626;
+
+// ============================================
+// LIGHT THEME (default)
+// ============================================
+$color-primary: $color-base-primary;
+$color-primary-light: $color-base-primary-light;
+$color-primary-hover: $color-base-primary-hover;
+
+$color-secondary: $color-base-secondary;
+$color-secondary-light: $color-base-secondary-light;
+$color-secondary-hover: $color-base-secondary-hover;
+
+$color-success: $color-base-success;
+$color-success-light: $color-base-success-light;
+$color-success-hover: $color-base-success-hover;
+
+$color-warning: $color-base-warning;
+$color-warning-light: $color-base-warning-light;
+$color-warning-hover: $color-base-warning-hover;
+
+$color-danger: $color-base-danger;
+$color-danger-light: $color-base-danger-light;
+$color-danger-hover: $color-base-danger-hover;
+
+$color-error: $color-base-error;
+$color-text-default: #242424;
+$color-text-light: #888888;
+$color-bg-default: #ffffff;
+$color-border: #e5e7eb;
+
+// ============================================
+// DARK THEME OVERRIDES
+// ============================================
+$dark-theme: (
+  "primary": #646cff,
+  "primary-light": #8b9dff,
+  "primary-hover": #4c3aff,
+  "secondary": #a1a1a1,
+  "secondary-light": #b3b3b3,
+  "secondary-hover": #888888,
+  "success": #4ade80,
+  "success-light": #5ef17f,
+  "success-hover": #22c55e,
+  "warning": #fbbf24,
+  "warning-light": #fcd34d,
+  "warning-hover": #f59e0b,
+  "danger": #f87171,
+  "danger-light": #fb7185,
+  "danger-hover": #ef4444,
+  "error": #f87171,
+  "text-default": #e4e4e7,
+  "text-light": #a1a1a1,
+  "bg-default": #242424,
+  "border": #3f3f46,
+);
+
+// ============================================
+// LIGHT THEME CSS VARIABLES (default)
+// ============================================
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-secondary: #{$color-secondary};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-secondary-hover: #{$color-secondary-hover};
+  --color-success: #{$color-success};
+  --color-success-light: #{$color-success-light};
+  --color-success-hover: #{$color-success-hover};
+  --color-warning: #{$color-warning};
+  --color-warning-light: #{$color-warning-light};
+  --color-warning-hover: #{$color-warning-hover};
+  --color-danger: #{$color-danger};
+  --color-danger-light: #{$color-danger-light};
+  --color-danger-hover: #{$color-danger-hover};
+  --color-error: #{$color-error};
+  --color-text-default: #{$color-text-default};
+  --color-text-light: #{$color-text-light};
+  --color-bg-default: #{$color-bg-default};
+  --color-border: #{$color-border};
+
+  // Transitions
+  --transition-duration: #{$transition-speed-normal};
+  --transition-timing: #{$transition-timing-ease-in-out};
+}

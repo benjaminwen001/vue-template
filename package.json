@@ -1,0 +1,41 @@
+{
+  "name": "type_safty_project",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "gemini": "gemini",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@google/gemini-cli": "^0.35.2",
+    "@ionic/vue": "^8.8.7",
+    "@ionic/vue-router": "^8.8.7",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "vue": "^3.5.25",
+    "vue-router": "^5.0.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vue/tsconfig": "^0.8.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-vue": "^10.9.1",
+    "globals": "^17.6.0",
+    "jiti": "^2.7.0",
+    "sass": "^1.72.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.59.3",
+    "vite": "^8.0.0-beta.13",
+    "vue-tsc": "^3.1.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "^8.0.0-beta.13"
+    }
+  }
+}
