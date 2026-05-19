@@ -7,7 +7,6 @@ import {
   IonToolbar,
 } from "@ionic/vue";
 import {
-  ref,
   onBeforeMount,
   onMounted,
   onBeforeUpdate,
@@ -18,8 +17,6 @@ import {
 
 // --- 創建階段 (Creation) ---
 console.log("1. [Setup] 元件實例被創建，資料初始化");
-
-const count = ref(0);
 
 // --- 掛載階段 (Mounting) ---
 onBeforeMount(() => {
@@ -50,35 +47,6 @@ onUnmounted(() => {
   );
 });
 
-class ModalController {
-  // 使用 ref 確保狀態在類別內部也是響應式的
-  public isOpen = ref(false);
-  public data = ref<any>(null); // 可選：存儲傳遞給彈窗的資料
-
-  constructor(initialState = false) {
-    this.isOpen.value = initialState;
-  }
-
-  open(payload?: any) {
-    this.data.value = payload;
-    this.isOpen.value = true;
-  }
-
-  close() {
-    this.isOpen.value = false;
-    this.data.value = null;
-  }
-
-  toggle() {
-    this.isOpen.value = !this.isOpen.value;
-  }
-}
-
-const test = ref({
-  first: new ModalController(),
-  second: new ModalController(),
-  three: new ModalController(),
-});
 </script>
 
 <template>
@@ -94,13 +62,7 @@ const test = ref({
           <ion-title size="large">Home</ion-title>
         </ion-toolbar>
       </ion-header>
-      <div id="container">
-        <!-- <div class="demo-box">
-          <h3>這是一個測試的元件</h3>
-          <p>目前的數字是：{{ count }}</p>
-          <button @click="count++">增加數字 (觸發更新)</button>
-        </div> -->
-      </div>
+      <div id="container"></div>
     </ion-content>
   </ion-page>
 </template>
@@ -108,7 +70,6 @@ const test = ref({
 <style scoped>
 #container {
   text-align: center;
-
   position: absolute;
   left: 0;
   right: 0;
@@ -124,9 +85,7 @@ const test = ref({
 #container p {
   font-size: 16px;
   line-height: 22px;
-
   color: #8c8c8c;
-
   margin: 0;
 }
 

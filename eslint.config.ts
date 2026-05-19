@@ -1,18 +1,18 @@
+import eslint from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
-import { defineConfig } from "eslint/config";
 
-export default defineConfig([
+export default tseslint.config(
+  eslint.configs.recommended,
+  ...tseslint.configs.recommended,
+  ...pluginVue.configs["flat/essential"],
   {
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"],
-    extends: ["js/recommended", "airbnb-base"],
     languageOptions: { globals: globals.browser },
   },
-  tseslint.configs.recommended,
-  pluginVue.configs["flat/essential"],
   {
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
-  },
-]);
+  }
+);
