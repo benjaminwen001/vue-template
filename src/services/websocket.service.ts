@@ -5,12 +5,11 @@
  */
 export class WebSocketService {
   private ws: WebSocket | null = null;
-  private url: string = '';
+  private url: string = "";
   private onMessageCallback?: (data: any) => void;
   private isConnected: boolean = false;
 
   constructor() {}
-
   /**
    * 設定 WebSocket URL
    * @param url WebSocket 連線端點
@@ -32,15 +31,14 @@ export class WebSocketService {
    */
   public connect(): void {
     if (!this.url) {
-      throw new Error('WebSocket URL is not set.');
+      throw new Error("WebSocket URL is not set.");
     }
-    
+
     if (this.ws && this.isConnected) {
       return;
     }
 
     this.ws = new WebSocket(this.url);
-
     this.ws.onopen = () => {
       this.isConnected = true;
     };
@@ -52,7 +50,7 @@ export class WebSocketService {
       } catch (e) {
         // ignore parse error, use raw data
       }
-      
+
       if (this.onMessageCallback) {
         this.onMessageCallback(data);
       }
@@ -64,7 +62,7 @@ export class WebSocketService {
     };
 
     this.ws.onerror = (error) => {
-      console.error('WebSocket Error:', error);
+      console.error("WebSocket Error:", error);
     };
   }
 
@@ -92,9 +90,9 @@ export class WebSocketService {
    */
   public send(data: any): void {
     if (!this.ws || !this.isConnected) {
-      throw new Error('WebSocket is not connected.');
+      throw new Error("WebSocket is not connected.");
     }
-    const message = typeof data === 'string' ? data : JSON.stringify(data);
+    const message = typeof data === "string" ? data : JSON.stringify(data);
     this.ws.send(message);
   }
 }

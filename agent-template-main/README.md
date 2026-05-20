@@ -51,29 +51,28 @@ agent-template/
 
 ## 員工 + 三 track 對應 dev-workflow
 
-| Step | 員工 | 類型 | Track A 新功能 | Track B 修改 | Track C 除錯 |
-| --- | --- | --- | --- | --- | --- |
-| 2 | `needs-analysis` | Skill | 需求分析 | 變更分析 + Backward compat | Bug triage + Root cause |
-| 3 | `dev-cycle` | Skill | 開發紀律 | + Regression | + 修 root cause |
-| 4 | `code-reviewer` | Sub-agent | 常規 review | + Backward compat 檢查 | + Root cause 檢查 |
-| 5 | `spec-tester` | Sub-agent | Acceptance 整合測試 | 既有 + 新 acceptance | Regression test |
+| Step | 員工             | 類型      | Track A 新功能      | Track B 修改               | Track C 除錯            |
+| ---- | ---------------- | --------- | ------------------- | -------------------------- | ----------------------- |
+| 2    | `needs-analysis` | Skill     | 需求分析            | 變更分析 + Backward compat | Bug triage + Root cause |
+| 3    | `dev-cycle`      | Skill     | 開發紀律            | + Regression               | + 修 root cause         |
+| 4    | `code-reviewer`  | Sub-agent | 常規 review         | + Backward compat 檢查     | + Root cause 檢查       |
+| 5    | `spec-tester`    | Sub-agent | Acceptance 整合測試 | 既有 + 新 acceptance       | Regression test         |
 
 詳見 [`agents/conventions/dev-workflow.md`](agents/conventions/dev-workflow.md)。
 
 ## 為什麼是這個結構
 
-| 設計選擇 | 原因 |
-| --- | --- |
-| `agents/` 不叫 `docs/` | 命名跟 `AGENTS.md` 對齊，明確是「給 AI 員工讀的知識庫」 |
-| Convention 拆檔 | 單一職責、好維護，AGENTS.md 只放摘要 + link 過去 |
-| 三份 brief 範本 | 新功能 / 修改 / 除錯本來就是不同類型，欄位需求不同 |
-| 4 員工 pipeline 化 | 對應 dev-workflow Step 2-5，不是「各種專家拼盤」 |
-| Skill vs Sub-agent | 要對話用 Skill（主 context）、要抗 bias 用 Sub-agent（fresh context） |
-| dev-logs 每日一檔 | 沉澱「詢問與裁決 Q&A」，未來 session 可回推當時的決策脈絡 |
+| 設計選擇               | 原因                                                                  |
+| ---------------------- | --------------------------------------------------------------------- |
+| `agents/` 不叫 `docs/` | 命名跟 `AGENTS.md` 對齊，明確是「給 AI 員工讀的知識庫」               |
+| Convention 拆檔        | 單一職責、好維護，AGENTS.md 只放摘要 + link 過去                      |
+| 三份 brief 範本        | 新功能 / 修改 / 除錯本來就是不同類型，欄位需求不同                    |
+| 4 員工 pipeline 化     | 對應 dev-workflow Step 2-5，不是「各種專家拼盤」                      |
+| Skill vs Sub-agent     | 要對話用 Skill（主 context）、要抗 bias 用 Sub-agent（fresh context） |
+| dev-logs 每日一檔      | 沉澱「詢問與裁決 Q&A」，未來 session 可回推當時的決策脈絡             |
 
 ## 不該放在這的東西
 
 - `~/.claude/rules/` 全域規則（跨專案通用的）— 放在 home dir、不在專案內
 - `~/.claude/CLAUDE.md` 全域個人偏好 — 同上
 - Auto memory（`~/.claude/projects/<project>/memory/`）— Claude 自己累積的、不是手寫的
-

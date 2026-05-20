@@ -1,0 +1,40 @@
+// Theme definitions
+$themes: (
+  light: (
+    bg-color: #ffffff,
+    text-color: #242424,
+    primary-color: #646cff,
+    input-bg: #f9f9f9,
+    border-color: #e5e7eb,
+  ),
+  dark: (
+    bg-color: #242424,
+    text-color: #e4e4e7,
+    primary-color: #8b9dff,
+    input-bg: #3f3f46,
+    border-color: #3f3f46,
+  )
+);
+
+// Global variable for current theme map inside the mixin
+$theme-map: null !default;
+
+// Theme mixin
+@mixin use-theme() {
+  @each $theme-name, $map in $themes {
+    $theme-map: $map !global;
+    // Set theme by data-theme attribute on body/html
+    [data-theme="#{$theme-name}"] & {
+      @content;
+    }
+  }
+}
+
+// Function to get theme value
+@function t($key) {
+  @if map-has-key($theme-map, $key) {
+    @return map-get($theme-map, $key);
+  }
+  @warn "Unknown key `#{$key}` in theme-map.";
+  @return null;
+}

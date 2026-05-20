@@ -30,13 +30,13 @@
 
 依你的 stack 填，例如：
 
-- 安裝：`<install 指令>`
-- 開發：`<dev 指令>`
+- 安裝：pnpm i
+- 開發：pnpm run dev
 - 型別檢查：`<typecheck 指令>`
 - Lint：`<lint 指令>`
 - 測試：`<test 指令>`
 - 全套驗證（commit 前要過、需全綠）：`<verify 指令>`
-- 打包：`<build 指令>`
+- 打包：pnpm run dev
 
 ## Architecture
 

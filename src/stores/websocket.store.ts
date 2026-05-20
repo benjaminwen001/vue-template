@@ -1,16 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
-import { defineStore } from 'pinia';
-import { wsService } from '../services/websocket.service';
+import { defineStore } from "pinia";
+import { wsService } from "../services/websocket.service";
 
 /**
  * 全域 WebSocket Callback 管理模組
  * 負責維護 Component 註冊的 callback 函式，收到訊息時進行分發。
  */
-export const useWebSocketStore = defineStore('websocket', {
+export const useWebSocketStore = defineStore("websocket", {
   state: () => ({
     // 使用 Map 存放 callback，避免將大量資料存入 store state 中
     callbacks: new Map<string, (data: any) => any>(),
-    isServiceInitialized: false
+    isServiceInitialized: false,
   }),
   actions: {
     /**
@@ -18,7 +18,7 @@ export const useWebSocketStore = defineStore('websocket', {
      */
     initService() {
       if (this.isServiceInitialized) return;
-      
+
       wsService.onMessage((data: any) => {
         // 收到訊息時，觸發所有註冊的 callbacks
         this.callbacks.forEach((cb) => {
@@ -50,9 +50,9 @@ export const useWebSocketStore = defineStore('websocket', {
      * @param data 要分發的資料
      */
     dispatch(data: any) {
-       this.callbacks.forEach((cb) => {
-          cb(data);
-       });
-    }
-  }
+      this.callbacks.forEach((cb) => {
+        cb(data);
+      });
+    },
+  },
 });
