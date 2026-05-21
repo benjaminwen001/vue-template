@@ -8,6 +8,7 @@ import {
   IonCardContent,
 } from "@ionic/vue";
 import { ref } from "vue";
+import Stock from "@/domain/stock/stock.vue";
 
 const currentTheme = ref("light");
 
@@ -22,7 +23,6 @@ const toggleTheme = () => {
     <ion-content class="home-content">
       <div class="container">
         <h1 class="welcome-text">Welcome to the ERP System</h1>
-
         <ion-card class="dashboard-card">
           <ion-cardHeader>
             <ion-cardTitle class="card-title">Dashboard</ion-cardTitle>
@@ -34,6 +34,8 @@ const toggleTheme = () => {
             </button>
           </ion-cardContent>
         </ion-card>
+        <Stock />
+        <!-- <CartList /> -->
       </div>
     </ion-content>
   </ion-page>
