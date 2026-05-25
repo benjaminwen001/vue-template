@@ -11,7 +11,6 @@ import { ref } from "vue";
 import Stock from "@/domain/stock/stock.vue";
 
 const currentTheme = ref("light");
-
 const toggleTheme = () => {
   currentTheme.value = currentTheme.value === "light" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", currentTheme.value);
@@ -35,7 +34,6 @@ const toggleTheme = () => {
           </ion-cardContent>
         </ion-card>
         <Stock />
-        <!-- <CartList /> -->
       </div>
     </ion-content>
   </ion-page>

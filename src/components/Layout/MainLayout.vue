@@ -27,7 +27,6 @@ const logout = () => {
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
-
     <ion-content>
       <!-- This renders the children routes (e.g. Home) -->
       <router-view />
