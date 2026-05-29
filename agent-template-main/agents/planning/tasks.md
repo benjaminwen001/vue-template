@@ -19,6 +19,84 @@
 
 <!-- 任務按時間倒序放，最新的在最上面 -->
 
+## ✅ 製作 Notification 組件與 Web Push API 整合
+
+**Context** — 系統需要一個能在 `App.vue` 透過 `useEventBus` 接收通知陣列並渲染的 Notification 元件，支援不同顏色層級 (primary, secondary, warning, danger, info)、欄位 (title, body, message, image)，並可透過參數決定是否觸發 Web Push API (Native Notification) 進行推播。
+
+**Goal**
+- 建立 `BaseNotification.vue`，實作各種通知樣式與動畫。
+- 在 `App.vue` 引入並使用該組件，透過 `useEventBus` 綁定 `notification` 事件以獲取陣列。
+- 在 `src/utils/browser.util.ts` 新增原生 Notification API (Web Push) 推播邏輯。
+
+**Scope**
+- `src/components/UI/BaseNotification.vue`（新增）
+- `src/App.vue`（修改，引入組件）
+- `src/utils/browser.util.ts`（修改，新增 Web Push 工具）
+- `tests/unit/BaseNotification.spec.ts`（新增單元測試）
+- `⚠ 含 UI 工作`
+
+**Acceptance**
+- [x] `BaseNotification` 能接收陣列並正確渲染多筆通知。
+- [x] 支援不同顏色主題 (primary, secondary, warning, danger, info)。
+- [x] 支援 title, body, message, image 欄位顯示。
+- [x] 當參數指定 Web Push，能觸發瀏覽器原生 Notification (若使用者已授權)。
+- [x] `App.vue` 透過 `useEventBus` 更新組件狀態。
+- [x] 單元測試與 Typecheck 全綠。
+
+**Non-goals**
+- 不實作後端 Push 伺服器，僅實作客戶端 Native Notification API 與 UI 展示。
+
+## 🚧 實作 RBAC 權限系統 (Store, Directive, Router Guard)
+
+**Context** — 專案需要一個可擴展且易於維護的權限系統 (RBAC)，以動態控制路由存取、按鈕顯示與內容渲染。
+
+**Goal**
+- 強化 `userstore`，支援 Role 與 Permission 的精細判斷 (包含 `hasRole`, `hasAnyPermission`, `hasAllPermissions`)。
+- 實作 Vue Directive (`v-permission`, `v-role`)，方便在組件中直接控制按鈕或區塊的顯示。
+- 實作 Vue Router 的 Global Navigation Guard，根據路由的 `meta.permissions` 或 `meta.roles` 進行存取控制。
+
+**Scope**
+- `src/stores/userstore.ts`（修改）
+- `src/directives/permission.ts`（新增）
+- `src/main.ts`（修改，註冊 directive）
+- `src/router/index.ts`（修改，新增路由守衛）
+- `tests/unit/userstore.spec.ts`（新增單元測試）
+
+**Acceptance**
+- [ ] Store 提供檢查 Role 與 Permission 的方法 (AND / OR 邏輯)。
+- [ ] 能夠透過 `<button v-permission="['edit']">` 移除無權限的 DOM 元素。
+- [ ] 進入設定了 `meta.roles` 或 `meta.permissions` 的路由時，無權限會被阻擋（例如導向 403 或登入頁）。
+- [ ] `userstore` 單元測試覆蓋率。
+- [ ] verify / typecheck 全綠。
+
+**Non-goals**
+- 不實作後端 API 權限管理介面。
+- 不實作動態路由 (Dynamic Routes) 的後端下發機制，本次僅依賴 meta 攔截。
+
+## 🚧 製作 EventBus 接收與寄送資料的 Composable
+
+**Context** — 系統需要一個在 Vue 組件之間跨層級或平級傳遞資料、發送事件的輕量級機制，不依賴龐大的狀態管理器。
+
+**Goal**
+- 建立一個全域 EventBus composable (`useEventBus`)，支援動態註冊接收事件與寄送資料
+- 提供 `on`, `off`, `emit`, `clear` 等標準事件訂閱發布 API
+- 使用 TypeScript 確保事件與資料的型別安全
+
+**Scope**
+- `src/composables/useEventBus.ts`（新增）
+- `tests/unit/useEventBus.spec.ts`（新增單元測試）
+
+**Acceptance**
+- [ ] 能夠透過 `emit` 寄送特定事件與資料
+- [ ] 能夠透過 `on` 註冊事件接收器，並支援 `off` 註銷以避免 memory leak
+- [ ] 單一事件支援多個訂閱者 (Listeners)
+- [ ] `useEventBus` 單元測試覆蓋
+- [ ] verify / typecheck 全綠
+
+**Non-goals**
+- 不整合 RxJS 等大型庫，保持輕量
+- 不取代 Pinia 狀態管理，僅用於短期事件傳輸
+
 ## ✅ 建立登入、首頁、忘記密碼頁面與主題系統
 
 **Context** — 專案需要基礎的使用者介面，包含登入、忘記密碼與登入後的主頁（首頁），並需要建立 SCSS 主題切換機制作為樣式基礎。

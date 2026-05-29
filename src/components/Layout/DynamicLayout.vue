@@ -1,31 +1,34 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from 'vue';
-import { IonSpinner } from '@ionic/vue';
+import { computed, defineAsyncComponent } from "vue";
+import { IonSpinner } from "@ionic/vue";
 
-type LayoutType = 'center' | 'single' | 'two' | 'three' | 'four';
+type LayoutType = "center" | "single" | "two" | "three" | "four";
 
-const props = withDefaults(defineProps<{
-  /** 指定要渲染的佈局類型 */
-  type?: LayoutType;
-}>(), {
-  type: 'single'
-});
+const props = withDefaults(
+  defineProps<{
+    /** 指定要渲染的佈局類型 */
+    type?: LayoutType;
+  }>(),
+  {
+    type: "single",
+  },
+);
 
 // 使用 defineAsyncComponent 實作 Lazy Loading (懶加載)
 // 只有在當前路由真的需要該 layout 時，才會去 Fetch 該元件的 JS Chunk
 const LayoutComponent = computed(() => {
   switch (props.type) {
-    case 'center':
-      return defineAsyncComponent(() => import('./CenterLayout.vue'));
-    case 'two':
-      return defineAsyncComponent(() => import('./TwoColumnLayout.vue'));
-    case 'three':
-      return defineAsyncComponent(() => import('./ThreeColumnLayout.vue'));
-    case 'four':
-      return defineAsyncComponent(() => import('./FourColumnLayout.vue'));
-    case 'single':
+    case "center":
+      return defineAsyncComponent(() => import("./CenterLayout.vue"));
+    case "two":
+      return defineAsyncComponent(() => import("./TwoColumnLayout.vue"));
+    case "three":
+      return defineAsyncComponent(() => import("./ThreeColumnLayout.vue"));
+    case "four":
+      return defineAsyncComponent(() => import("./FourColumnLayout.vue"));
+    case "single":
     default:
-      return defineAsyncComponent(() => import('./SingleColumnLayout.vue'));
+      return defineAsyncComponent(() => import("./SingleColumnLayout.vue"));
   }
 });
 </script>
@@ -41,7 +44,7 @@ const LayoutComponent = computed(() => {
         </template>
       </component>
     </template>
-    
+
     <template #fallback>
       <!-- 載入 Chunk 時的 Loading 畫面 -->
       <div class="layout-loading-overlay">

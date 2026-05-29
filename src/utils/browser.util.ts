@@ -77,3 +77,39 @@ export function getCurrentGeolocation(options?: PositionOptions): Promise<Geoloc
     navigator.geolocation.getCurrentPosition(resolve, reject, options);
   });
 }
+
+/**
+ * 傳送網頁原生推播通知 (Web Push / Desktop Notification)。
+ * 若使用者尚未授權，將自動請求授權。
+ *
+ * @param title 通知標題
+ * @param options 通知選項 (如 body, icon, image 等)
+ * @returns 是否成功發送通知
+ */
+export async function sendWebPushNotification(title: string, options?: NotificationOptions): Promise<boolean> {
+  if (!('Notification' in window)) {
+    console.warn('您的瀏覽器不支援 Web Notifications API');
+    return false;
+  }
+
+  try {
+    let permission = Notification.permission;
+    
+    if (permission === 'default') {
+      permission = await Notification.requestPermission();
+    }
+    
+    if (permission === 'granted') {
+      const notification = new Notification(title, options);
+      // Optional: Auto close after some time
+      setTimeout(() => notification.close(), 5000);
+      return true;
+    } else {
+      console.warn('使用者拒絕了推播通知授權');
+      return false;
+    }
+  } catch (error) {
+    console.error('發送推播通知失敗:', error);
+    return false;
+  }
+}

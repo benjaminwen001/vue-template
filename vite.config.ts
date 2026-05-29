@@ -2,13 +2,14 @@ import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
-
+import AutoImport from "unplugin-auto-import/vite";
 
 const srcDir = path.resolve(__dirname, "./src");
 // const aliasPath = (p: string) => path.resolve(srcDir, p);
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "./",
   plugins: [
     vue(),
     VitePWA({
@@ -18,6 +19,44 @@ export default defineConfig({
       devOptions: {
         enabled: true,
       },
+    }),
+    AutoImport({
+      include: [
+        /\.[tj]sx?$/, // .ts, .tsx, .js, .jsx
+        /\.vue$/,
+        /\.vue\?vue/, // .vue
+        /\.vue\.[tj]sx?\?vue/, // .vue (vue-loader with experimentalInlineMatchResource enabled)
+        /\.md$/, // .md
+      ],
+      imports: [
+        // presets
+        "vue",
+        "vue-router",
+        // custom
+        {
+          "@vueuse/core": [
+            // named imports
+            "useMouse", // import { useMouse } from '@vueuse/core',
+            // alias
+            ["useFetch", "useMyFetch"], // import { useFetch as useMyFetch } from '@vueuse/core',
+          ],
+          axios: [
+            // default imports
+            ["default", "axios"], // import { default as axios } from 'axios',
+          ],
+          "[package-name]": [
+            "[import-names]",
+            // alias
+            ["[from]", "[alias]"],
+          ],
+        },
+        // example type import
+        {
+          from: "vue-router",
+          imports: ["RouteLocationRaw"],
+          type: true,
+        },
+      ],
     }),
   ],
   resolve: {

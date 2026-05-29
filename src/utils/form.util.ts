@@ -11,18 +11,22 @@
  * const city = getFieldValue({ user: { address: { city: 'Taipei' } } }, 'user.address.city');
  * // → 'Taipei'
  */
-export function getFieldValue(obj: Record<string, any>, path: string, defaultValue?: any): any {
+export function getFieldValue(
+  obj: Record<string, any>,
+  path: string,
+  defaultValue?: any,
+): any {
   if (!obj || !path) return defaultValue;
-  
+
   // 將 array[0] 轉換為 array.0，再依據 . 分割
-  const keys = path.replace(/\[(\w+)\]/g, '.$1').split('.');
-  
+  const keys = path.replace(/\[(\w+)\]/g, ".$1").split(".");
+
   let result = obj;
   for (const key of keys) {
     if (result === null || result === undefined) return defaultValue;
     result = result[key];
   }
-  
+
   return result === undefined ? defaultValue : result;
 }
 
@@ -39,23 +43,27 @@ export function getFieldValue(obj: Record<string, any>, path: string, defaultVal
  * setFieldValue(data, 'user.address.city', 'Taipei');
  * // data → { user: { address: { city: 'Taipei' } } }
  */
-export function setFieldValue(obj: Record<string, any>, path: string, value: any): void {
+export function setFieldValue(
+  obj: Record<string, any>,
+  path: string,
+  value: any,
+): void {
   if (!obj || !path) return;
-  
-  const keys = path.replace(/\[(\w+)\]/g, '.$1').split('.');
+
+  const keys = path.replace(/\[(\w+)\]/g, ".$1").split(".");
   let current = obj;
-  
+
   for (let i = 0; i < keys.length - 1; i++) {
-    const key = keys[i];
+    const key: String = keys[i];
     const nextKey = keys[i + 1];
-    
+
     if (current[key] === undefined || current[key] === null) {
       // 如果下一個 key 是數字字串，則建立陣列，否則建立物件
       current[key] = /^\d+$/.test(nextKey) ? [] : {};
     }
     current = current[key];
   }
-  
+
   current[keys[keys.length - 1]] = value;
 }
 
@@ -72,9 +80,14 @@ export function setFieldValue(obj: Record<string, any>, path: string, value: any
  * const empty3 = isEmptyValue(0);  // → false
  */
 export function isEmptyValue(value: any): boolean {
-  if (value === null || value === undefined || value === '') return true;
+  if (value === null || value === undefined || value === "") return true;
   if (Array.isArray(value) && value.length === 0) return true;
-  if (typeof value === 'object' && Object.keys(value).length === 0 && !(value instanceof Date)) return true;
+  if (
+    typeof value === "object" &&
+    Object.keys(value).length === 0 &&
+    !(value instanceof Date)
+  )
+    return true;
   return false;
 }
 
@@ -90,20 +103,23 @@ export function isEmptyValue(value: any): boolean {
  * const dirty = getDirtyFields({ name: 'A', age: 20 }, { name: 'B', age: 20 });
  * // → { name: 'B' }
  */
-export function getDirtyFields(original: Record<string, any>, current: Record<string, any>): Record<string, any> {
+export function getDirtyFields(
+  original: Record<string, any>,
+  current: Record<string, any>,
+): Record<string, any> {
   const dirty: Record<string, any> = {};
-  
+
   for (const key in current) {
     if (Object.prototype.hasOwnProperty.call(current, key)) {
       const origVal = original[key];
       const curVal = current[key];
-      
+
       // 簡單的 JSON 序列化比對，可用於絕大多數表單資料結構
       if (JSON.stringify(origVal) !== JSON.stringify(curVal)) {
         dirty[key] = curVal;
       }
     }
   }
-  
+
   return dirty;
 }

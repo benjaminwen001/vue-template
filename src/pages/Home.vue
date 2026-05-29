@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useEventBus } from "@/composables/useEventBus";
 import {
   IonPage,
   IonContent,
@@ -8,20 +9,33 @@ import {
   IonCardContent,
 } from "@ionic/vue";
 import { ref } from "vue";
-import Stock from "@/domain/stock/stock.vue";
 
 const currentTheme = ref("light");
 const toggleTheme = () => {
   currentTheme.value = currentTheme.value === "light" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", currentTheme.value);
 };
+// ====================
+const { emit } = useEventBus();
+
+const test1 = {
+  type: "secondary",
+  title: "社群互動",
+  body: "艾力克斯 剛剛對您的貼文按了讚。",
+  image: "https://example.com/avatars/alex.jpg",
+  useWebPush: true,
+  duration: 3000,
+};
+
+// const notificationDemoHandler = () => {
+//   emit("notification", test1);
+// };
 </script>
 
 <template>
   <ion-page>
     <ion-content class="home-content">
       <div class="container">
-        <h1 class="welcome-text">Welcome to the ERP System</h1>
         <ion-card class="dashboard-card">
           <ion-cardHeader>
             <ion-cardTitle class="card-title">Dashboard</ion-cardTitle>
@@ -31,9 +45,10 @@ const toggleTheme = () => {
             <button @click="toggleTheme" class="theme-btn">
               Toggle Theme (Current: {{ currentTheme }})
             </button>
+            <!-- <button @click="notificationDemoHandler">測試提醒功能</button> -->
           </ion-cardContent>
         </ion-card>
-        <Stock />
+        <!-- <Stock /> -->
       </div>
     </ion-content>
   </ion-page>

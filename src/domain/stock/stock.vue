@@ -1,10 +1,10 @@
 <script setup>
-import { IonCol, IonGrid, IonRow, IonItem, IonInput } from "@ionic/vue";
+import { IonItem, IonInput } from "@ionic/vue";
 import { useQuery } from "@tanstack/vue-query";
 import axios from "axios";
 import { computed, nextTick, onUnmounted, ref, watch } from "vue";
 import Chart from "chart.js/auto";
-import { moment } from "moment";
+import moment from "moment";
 
 const stockNo = ref("2330"); // 台積電
 const date = ref("2025-01-01"); // 查詢日期 (YYYYMMDD)
@@ -21,7 +21,7 @@ const fetchAPi = async function () {
   return res.data;
 };
 
-const { isPending, data, status } = useQuery({
+const { data, status } = useQuery({
   queryKey: ["stock", stockNo, date],
   queryFn: fetchAPi,
   select: normalizeData,
@@ -37,7 +37,6 @@ function normalizeData(rawData) {
         desc: fields[index],
         value: value,
       };
-
       return obj;
     }),
   );
@@ -47,6 +46,8 @@ function normalizeData(rawData) {
       {
         label: "收盤價",
         data: data.map((row) => Number(row[6].replace(/,/g, ""))),
+        borderColor: "#FF6384",
+        backgroundColor: "#FFB1C1",
       },
     ],
   };
@@ -61,7 +62,6 @@ const stockRef = ref(null);
 
 // ==================
 let charInstance;
-
 watch(data, async (newData) => {
   await nextTick();
   if (!stockRef.value) return;
@@ -78,7 +78,6 @@ watch(data, async (newData) => {
 onUnmounted(() => {
   if (charInstance) {
     charInstance.destroy();
-    // charInstance.destory();
   }
 });
 </script>
@@ -96,17 +95,5 @@ onUnmounted(() => {
     <div style="width: 800px">
       <canvas ref="stockRef"></canvas>
     </div>
-    <ion-grid v-if="!isPending">
-      <ion-row>
-        <ion-col v-for="item in data.table[0]" :key="item.id">
-          <span>{{ item.desc }}</span>
-        </ion-col>
-      </ion-row>
-      <ion-row v-for="(array, index) in data.table" :key="index">
-        <ion-col v-for="obj in array" :key="obj.id">
-          {{ obj.value }}
-        </ion-col>
-      </ion-row>
-    </ion-grid>
   </template>
 </template>

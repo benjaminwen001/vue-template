@@ -22,3 +22,4 @@ export * from './storage.util';
 export * from './sw.util';
 export * from './db.util';
 export * from './function.util';
+export * from './algorithm.util';
